@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PESCARUL — TikTok LIVE 3D Fishing Game</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-root mode-admin">
+      <!-- Shared 9:16 LIVE Stage (docks in Admin Preview or Fullscreen Live Host) -->
+      <div id="live-stage" class="live-stage">
+        <canvas id="game-canvas"></canvas>
+        <div id="live-overlay" class="live-overlay"></div>
+      </div>
+
+      <div id="live-fullscreen-host" class="live-fullscreen-host hidden">
+        <div id="live-floating-controls" class="floating-controls">
+          <button id="live-refresh-btn" class="floating-admin-btn" title="Reîmprospătează scena 3D fără reset">
+            🔄
+          </button>
+          <button id="live-to-admin-btn" class="floating-admin-btn" title="Deschide ADMIN MODE">
+            ⚙️ ADMIN
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-root" class="admin-root"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

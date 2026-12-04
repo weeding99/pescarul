@@ -1,0 +1,19 @@
+{
+  "name": "pescarul-tiktok-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PESCARUL — Interactive 3D TikTok LIVE Fishing Game with TikFinity integration",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
