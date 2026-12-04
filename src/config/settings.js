@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS = {
   branding: {
-    liveTitle: 'PESCARUL LIVE'
+    liveTitle: 'Balta Elvetiana'
   },
   tikfinity: {
     wsUrl: 'ws://127.0.0.1:21213/',
@@ -10,12 +10,12 @@ export const DEFAULT_SETTINGS = {
     dedupeWindowMs: 4000
   },
   fishing: {
-    attemptDurationSec: 5.0,
-    baseCatchProbability: 0.42,
+    attemptDurationSec: 10.0,
+    baseCatchProbability: 0.21,
     minProbability: 0.05,
     maxProbability: 0.95,
     maxConcurrentAttempts: 3,
-    tapsPerFishing: 10, // Like-uri necesare per utilizator pentru o încercare de pescuit
+    tapsPerFishing: 50, // Like-uri necesare per utilizator pentru o încercare de pescuit
     tapCooldownMs: 0
   },
   weather: {
