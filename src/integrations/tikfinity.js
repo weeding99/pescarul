@@ -34,10 +34,15 @@ export class TikFinityClient {
     this.manualDisconnect = false;
     this._clearReconnectTimer();
 
-    // Browsers block insecure ws:// connections from an HTTPS-hosted Vercel page.
-    if (typeof window !== 'undefined' && window.location.protocol === 'https:' && /^ws:\/\//i.test(this.url)) {
+    // TikFinity exposes its Event API only on loopback. Browsers treat loopback
+    // origins (localhost / 127.0.0.1) as potentially trustworthy, so allow this
+    // local WebSocket from the HTTPS Vercel overlay. Never allow arbitrary ws://
+    // hosts from an HTTPS page.
+    const isLoopbackWs = /^ws:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?\/?$/i.test(this.url);
+    if (typeof window !== 'undefined' && window.location.protocol === 'https:' &&
+        /^ws:\/\//i.test(this.url) && !isLoopbackWs) {
       this._setStatus('error');
-      this.logger?.warn('TikFinity', 'Pagina este HTTPS, dar adresa TikFinity folosește ws://. Este necesară o adresă WSS securizată / un bridge local.');
+      this.logger?.warn('TikFinity', 'Pe HTTPS este permis doar WebSocket-ul local TikFinity: ws://127.0.0.1:21213/.');
       return;
     }
 

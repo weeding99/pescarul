@@ -17,11 +17,13 @@
 
 Pentru Browser Source, folosește 1080 × 1920. Widgetul de cadouri este transparent și are două coloane laterale.
 
-## Important — TikFinity și HTTPS
+## Important — TikFinity pe Vercel
 
-Vercel găzduiește partea web. TikFinity continuă să ruleze pe calculatorul pe care este deschis LIVE-ul. Browser-ele blochează o conexiune `ws://` nesecurizată pornită dintr-o pagină `https://`; de aceea, pentru un domeniu Vercel este necesar un endpoint `wss://` securizat sau un bridge local securizat. Proiectul detectează această situație și afișează un mesaj în log, în loc să încerce reconectări inutile.
+Vercel găzduiește jocul, dar TikFinity Desktop rulează local pe același Mac pe care este deschis LIVE-ul. Browser Source-ul jocului trebuie deschis pe acel Mac și se conectează direct la `ws://127.0.0.1:21213/`.
 
-Nu expune portul TikFinity `21213` direct pe internet fără autentificare. Configurarea bridge-ului trebuie făcută separat, înainte să considerăm integrarea LIVE complet automatizată.
+Aplicația permite `ws://` numai către loopback (`localhost`, `127.0.0.1`, `::1`) din pagina HTTPS. Nu permite WebSocket nesecurizat către alte hosturi și nu expune portul TikFinity pe internet. Nu este necesar un bridge public sau un server suplimentar pentru această arhitectură.
+
+În ADMIN → TikFinity & Inspector, URL-ul implicit este `ws://127.0.0.1:21213/`. Apasă Conectează și verifică badge-ul „Conectat”. TikFinity Desktop trebuie să fie pornit pe același Mac.
 
 ## TapTap
 
